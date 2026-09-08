@@ -1,0 +1,13 @@
+flet==0.25.0
+pandas
+openpyxl
+tqdm
+pdf2image
+pytesseract
+opencv-python
+pyinstaller
+pillow
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+pymupdf
