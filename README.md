@@ -1,25 +1,39 @@
-# Gestor de Transparencia & Nómina
+# Gestor de Transparencia
 
-Aplicación de escritorio desarrollada en **Python** utilizando el framework **Flet** para la interfaz gráfica. Diseñada para automatizar y optimizar el procesamiento de nóminas y la validación de reportes de cumplimiento normativo y transparencia.
+Aplicación de escritorio que ordena los documentos de transparencia de una nómina, los revisa con OCR y los sube a Google Drive. Hecha en Python con Flet.
 
-## Características Principales
+## Qué hace
 
-*   **Procesamiento OCR Avanzado:** Extracción automatizada de texto desde decretos y documentos escaneados utilizando `Tesseract` y `OpenCV` para mejorar el preprocesamiento de imágenes.
-*   **Cruce Inteligente de Datos:** Validación y cruce de bases de datos de personal (nóminas) utilizando `Pandas`, permitiendo filtrar rangos de días específicos y detectar reportes faltantes para auditoría.
-*   **Integración en la Nube:** Conexión directa con la API de **Google Drive** para la carga, sincronización y respaldo automatizado de los reportes generados.
-*   **Interfaz Moderna:** UI limpia y responsiva construida como una Single Page Application (SPA) de escritorio usando Flet.
+- **Organizar:** busca a cada persona de la nómina en Excel, le asigna su archivo y lo mueve a su carpeta. Marca en el Excel lo encontrado y lo que falta.
+- **Revisar con OCR:** lee los PDF escaneados para separar los que no corresponden al mes elegido y avisar si aparecen datos personales.
+- **Subsanar:** propone coincidencias para los archivos sin dueño. Se pueden asignar a mano o automáticamente desde un 80 % de similitud.
+- **Auditar:** resume los registros encontrados, pendientes y con alertas.
+- **Subir:** copia la carpeta de resultados a Google Drive.
 
-## Stack Tecnológico
+## Requisitos
 
-*   **Lenguaje:** Python 3.x
-*   **Frontend / UI:** Flet
-*   **Visión Computacional & OCR:** OpenCV (`cv2`), PyTesseract, pdf2image
-*   **Manejo de Datos:** Pandas, Numpy, Openpyxl
-*   **Integraciones:** Google API Client (Drive/Auth)
+- Windows y Python 3
+- [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) con el idioma español
+- [Poppler](https://github.com/oschwartz10612/poppler-windows/releases)
 
-## Estructura del Proyecto
+## Ejecutar
 
-El código fuente está organizado utilizando una arquitectura limpia:
-*   `/src/ui/`: Componentes visuales, vistas principales y layout de la aplicación (Flet).
-*   `/src/logic/`: Lógica de negocio, servicios de conexión a Google Drive, motor OCR y limpiadores de datos.
-*   `/src/utils/`: Configuraciones (`config.json`), manejo de logs y normalización de columnas.
+```powershell
+git clone https://github.com/RenatoLV/aplicacionTransparencia.git
+cd aplicacionTransparencia
+.\run.ps1
+```
+
+`run.ps1` crea el entorno virtual, instala las dependencias y abre la aplicación. Las rutas de la nómina, las carpetas, Tesseract y Poppler se eligen en **Configuración**.
+
+Para subir a Google Drive, guarda en la raíz un `credentials.json` de tipo *App de escritorio*, creado en [Google Cloud Console](https://console.cloud.google.com/) con la API de Drive habilitada. Ese archivo, `token.json` y `config.json` están excluidos de Git.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `src/ui` | Pantallas: Organizar, Herramientas, Visualizador y Configuración |
+| `src/logic` | Cruce con la nómina, OCR, limpieza y Google Drive |
+| `src/utils` | Configuración, registro y nombres de columnas |
+
+`launcher_cliente.py` abre la aplicación cuando corre en otro equipo de la red. La dirección se cambia en la variable `URL`.
